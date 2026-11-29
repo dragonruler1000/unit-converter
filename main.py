@@ -11,6 +11,13 @@ root.title("Dragon UNITS")
 root.tk.call("source", os.path.join(base, "themes", "awthemes-10.4.0", "awdark.tcl"))
 root.tk.call("source", os.path.join(base, "themes", "awthemes-10.4.0", "awlight.tcl"))
 
+root.option_add("*tearOff", FALSE)
+root.tk.call("tk", "windowingsystem")
+
+win = Toplevel(root)
+menubar = Menu(win)
+win["menu"] = menubar
+
 mainframe = ttk.Frame(root, padding=(3, 3, 12, 12))
 mainframe.grid(column=0, row=0, sticky=(N, W, S, E))
 
@@ -94,7 +101,11 @@ UNITS = {
     "56": ("réaumer"),
     "57": ("triple point of water"),
     "58": ("rømer"),
-    "59": ("delisle")
+    "59": ("delisle"),
+    "60": ("kilogram"),
+    "61": ("gram"),
+    "62": ("milligram"),
+    "63": ("pound"),
 }
 
 posUNITS = {name for name in UNITS.values()}
@@ -137,6 +148,60 @@ convertbutton.grid(column=3, row=1, sticky=(W, E))
 result = ttk.Label(unitframe, text="")
 result.grid(column=0, row=2, sticky=(W, E))
 
+
+SI_PREFIXES = {
+    "quetta": 30,
+    "ronna": 27,
+    "yotta": 24,
+    "zetta": 21,
+    "exa": 18,
+    "peta": 15,
+    "tera": 12,
+    "giga": 9,
+    "mega": 6,
+    "kilo": 3,
+    "hecto": 2,
+    "deca": 1,
+    "deci": -1,
+    "centi": -2,
+    "milli": -3,
+    "micro": -6,
+    "nano": -9,
+    "pico": -12,
+    "femto": -15,
+    "atto": -18,
+    "zepto": -21,
+    "yocto": -24,
+    "ronto": -27,
+    "quecto": -30,
+}
+
+tableframe = ttk.Frame(mainframe, padding=(3, 3, 12, 12))
+tableframe.grid(column=0, row= 1)
+
+
+def build_prefix_table(parent):
+    table = ttk.Treeview(
+        parent, columns=("prefix", "multiplier"), show="headings", height=12
+    )
+    table.heading("prefix", text="Prefix")
+    table.heading("multiplier", text="Multiply base unit by")
+    for name, exp in SI_PREFIXES.items():
+        table.insert("", "end", values=(name, f"1e{exp}"))
+    scroll = ttk.Scrollbar(parent, orient="vertical", command=table.yview)
+    table.configure(yscrollcommand=scroll.set)
+    table.grid(row=0, column=0)
+    scroll.grid(row=0, column=1, sticky="ns")
+
+
+notes = ttk.Frame(mainframe, padding=(3, 3, 12, 12))
+notes.grid(column=0, row=2, sticky=(N, W, S, E))
+
+note = ttk.Label(
+    notes, text="For anyone wondering this converter is not designed for convinece"
+)
+note.grid(column=0, row=0)
+
 s = ttk.Style()
 
 
@@ -144,10 +209,21 @@ def apply_theme():
     s.theme_use(theme.get())
 
 
+theme = StringVar(value="awdark")
+
+menu_theme = Menu(menubar)
+menubar.add_cascade(menu=menu_theme, label="Theme")
+
+menu_theme.add_radiobutton(
+    label="Dark", variable=theme, value="awdark", command=apply_theme
+)
+menu_theme.add_radiobutton(
+    label="Light", variable=theme, value="awlight", command=apply_theme
+)
+
+
 themesel = ttk.Frame(mainframe, padding=(3, 3, 12, 12))
 themesel.grid(column=0, row=3, sticky=(N, W, E, S))
-
-theme = StringVar(value="awdark")
 dark = ttk.Radiobutton(
     themesel, text="Dark", variable=theme, value="awdark", command=apply_theme
 )
@@ -157,15 +233,8 @@ light = ttk.Radiobutton(
 )
 light.grid(column=1, row=1)
 
-notes = ttk.Frame(mainframe, padding=(3, 3, 12, 12))
-notes.grid(column=0, row=4, sticky=(N, W, S, E))
-
-note = ttk.Label(
-    notes, text="For anyone wondering this converter is not designed for convinece"
-)
-note.grid(column=0, row=0)
-
 apply_theme()
+build_prefix_table(tableframe)
 
 root.columnconfigure(0, weight=1)
 root.rowconfigure(0, weight=1)

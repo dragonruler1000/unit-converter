@@ -3,6 +3,7 @@ from fractions import Fraction
 length = "length"
 area = "area"
 temprature = "temprature"
+weight = "weight"
 # Base unit for length is the meter
 # Base unit for area is the square meter
 # Base unit for time is the second
@@ -311,21 +312,26 @@ UNITS = {
         "to_base": lambda x: ((x - 150) / -1.49999999) + 273.15,
         "from_base": lambda x: ((x - 273.15) /  -0.66666667) + 150
         },
-    # "": {
-    #     "dim": ,
-    #     "to_base": ,
-    #     "from_base":
-    #     },
-    # "": {
-    #     "dim": ,
-    #     "to_base": ,
-    #     "from_base":
-    #     },
-    # "": {
-    #     "dim": ,
-    #     "to_base": ,
-    #     "from_base":
-    #     },
+    "kilogram": {
+        "dim": weight,
+        "to_base": lambda x: x * 1,
+        "from_base": lambda x: x / 1
+        },
+    "pound": {
+        "dim": weight,
+        "to_base": lambda x: x * 0.45359237,
+        "from_base": lambda x: x * 2.2046226218
+        },
+    "gram": {
+        "dim": weight,
+        "to_base": lambda x: x * 0.001,
+        "from_base": lambda x: x / 0.001
+        },
+    "milligram": {
+        "dim": weight,
+        "to_base": lambda x: x * 1e-6,
+        "from_base": lambda x: x / 1e-6
+    }
     
 }
 
