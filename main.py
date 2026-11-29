@@ -13,14 +13,15 @@ root.tk.call("source", os.path.join(base, "themes", "awthemes-10.4.0", "awlight.
 
 root.option_add("*tearOff", FALSE)
 root.tk.call("tk", "windowingsystem")
+print("windowing system: " + root.tk.call("tk", "windowingsystem"))
 
-win = Toplevel(root)
-menubar = Menu(win)
-win["menu"] = menubar
 
 mainframe = ttk.Frame(root, padding=(3, 3, 12, 12))
 mainframe.grid(column=0, row=0, sticky=(N, W, S, E))
 
+# win = Toplevel(mainframe)
+# menubar = Menu(win)
+# win["menu"] = menubar
 
 def gconvert():
     print("-------")
@@ -106,6 +107,14 @@ UNITS = {
     "61": ("gram"),
     "62": ("milligram"),
     "63": ("pound"),
+    "64": ("atomic mass unit"),
+    "65": ("carat"),
+    "66": ("slug"),
+    "67": ("dalton"),
+    "68": ("metric ton"),
+    "69": ("long ton"),
+    "70": ("US ton"),
+    "71": ("Nimitz-class aircraft carrier"),
 }
 
 posUNITS = {name for name in UNITS.values()}
@@ -198,7 +207,7 @@ notes = ttk.Frame(mainframe, padding=(3, 3, 12, 12))
 notes.grid(column=0, row=2, sticky=(N, W, S, E))
 
 note = ttk.Label(
-    notes, text="For anyone wondering this converter is not designed for convinece"
+    notes, text="For anyone wondering this converter is not designed with convinece in mind"
 )
 note.grid(column=0, row=0)
 
@@ -211,15 +220,15 @@ def apply_theme():
 
 theme = StringVar(value="awdark")
 
-menu_theme = Menu(menubar)
-menubar.add_cascade(menu=menu_theme, label="Theme")
+# menu_theme = Menu(menubar)
+# menubar.add_cascade(menu=menu_theme, label="Theme")
 
-menu_theme.add_radiobutton(
-    label="Dark", variable=theme, value="awdark", command=apply_theme
-)
-menu_theme.add_radiobutton(
-    label="Light", variable=theme, value="awlight", command=apply_theme
-)
+# menu_theme.add_radiobutton(
+#     label="Dark", variable=theme, value="awdark", command=apply_theme
+# )
+# menu_theme.add_radiobutton(
+#     label="Light", variable=theme, value="awlight", command=apply_theme
+# )
 
 
 themesel = ttk.Frame(mainframe, padding=(3, 3, 12, 12))

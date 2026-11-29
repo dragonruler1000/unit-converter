@@ -3,7 +3,7 @@ from fractions import Fraction
 length = "length"
 area = "area"
 temprature = "temprature"
-weight = "weight"
+mass = "mass"
 # Base unit for length is the meter
 # Base unit for area is the square meter
 # Base unit for time is the second
@@ -313,24 +313,64 @@ UNITS = {
         "from_base": lambda x: ((x - 273.15) /  -0.66666667) + 150
         },
     "kilogram": {
-        "dim": weight,
+        "dim": mass,
         "to_base": lambda x: x * 1,
         "from_base": lambda x: x / 1
         },
     "pound": {
-        "dim": weight,
+        "dim": mass,
         "to_base": lambda x: x * 0.45359237,
         "from_base": lambda x: x * 2.2046226218
         },
     "gram": {
-        "dim": weight,
+        "dim": mass,
         "to_base": lambda x: x * 0.001,
         "from_base": lambda x: x / 0.001
         },
     "milligram": {
-        "dim": weight,
+        "dim": mass,
         "to_base": lambda x: x * 1e-6,
         "from_base": lambda x: x / 1e-6
+    },
+    "atomic mass unit": {
+        "dim": mass,
+        "to_base": lambda x: x * 1.6605402E-27,
+        "from_base":lambda x: x * 6.0221366516752E+26,
+    },
+    "carat": {
+        "dim": mass,
+        "to_base": lambda x: x * 5000,
+        "from_base": lambda x: x * 0.0002
+    },
+    "slug": {
+        "dim": mass,
+        "to_base": lambda x: x * 0.0685217659,
+        "from_base": lambda x: x * 14.5939029372
+    },
+    "dalton": {
+        "dim": mass,
+        "to_base": lambda x: x * 6.02217364335E+26,
+        "from_base": lambda x: x * 1.6605300000013E-27
+    },
+    "metric ton": {
+        "dim": mass,
+        "to_base": lambda x: x * 0.001,
+        "from_base": lambda x: x * 1000
+    },
+    "long ton": {
+        "dim": mass,
+        "to_base": lambda x: x * 0.0009842065,
+        "from_base": lambda x: x * 1016.0469088
+    },
+    "US ton": {
+        "dim": mass,
+        "to_base": lambda x: x * 0.0011023113,
+        "from_base": lambda x: x * 907.18474
+    },
+    "Nimitz-class aircraft carrier": {
+        "dim": mass,
+        "to_base": lambda x: x * 98.42065,
+        "from_base": lambda x: x * 99999.99719458671
     }
     
 }
