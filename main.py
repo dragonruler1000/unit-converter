@@ -30,6 +30,7 @@ def gconvert():
         return
     print(repr(value), type(value))
     result1 = convert(value, unit1.get(), unit2.get())
+    print(result1)
     result.config(text=result1)
 
 
@@ -76,7 +77,7 @@ UNITS = {
     "39": ("square kilometer"),
     "40": ("township"),
     "41": ("circular inch"),
-    "42": ("sabin"), 
+    "42": ("sabin"),
     "43": ("varas castellanas cuad"),
     "44": ("acre"),
     "45": ("hectare"),
@@ -85,7 +86,15 @@ UNITS = {
     "48": ("arpent"),
     "49": ("plaza"),
     "50": ("cuerda"),
-    "51": ("section")
+    "51": ("section"),
+    "52": ("kelvin"),
+    "53": ("celcius"),
+    "54": ("fahrenheit"),
+    "55": ("rankine"),
+    "56": ("réaumer"),
+    "57": ("triple point of water"),
+    "58": ("rømer"),
+    "59": ("delisle")
 }
 
 posUNITS = {name for name in UNITS.values()}

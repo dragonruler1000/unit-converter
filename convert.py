@@ -1,5 +1,8 @@
+from fractions import Fraction
+
 length = "length"
 area = "area"
+temprature = "temprature"
 # Base unit for length is the meter
 # Base unit for area is the square meter
 # Base unit for time is the second
@@ -36,22 +39,22 @@ UNITS = {
     "quettameter": {
         "dim": length,
         "to_base": lambda x: x * 1e31,
-        "from_base": lambda x: x / 1e31
+        "from_base": lambda x: x / 1e31,
     },
-    "ronnameter":{
+    "ronnameter": {
         "dim": length,
         "to_base": lambda x: x * 1e28,
-        "from_base": lambda x: x / 1e28
+        "from_base": lambda x: x / 1e28,
     },
     "yottameter": {
         "dim": length,
         "to_base": lambda x: x * 1e25,
-        "from_base": lambda x: x / 1e25
+        "from_base": lambda x: x / 1e25,
     },
     "zettameter": {
         "dim": length,
         "to_base": lambda x: x * 1e22,
-        "from_base": lambda x: x / 1e22
+        "from_base": lambda x: x / 1e22,
     },
     "exameter": {
         "dim": "length",
@@ -116,158 +119,214 @@ UNITS = {
     "micrometer": {
         "dim": "length",
         "to_base": lambda x: x * 1e-7,
-        "from_base": lambda x: x / 1e-7
+        "from_base": lambda x: x / 1e-7,
     },
     "nanometer": {
         "dim": length,
         "to_base": lambda x: x * 1e-10,
-        "from_base": lambda x: x / 1e-10
+        "from_base": lambda x: x / 1e-10,
     },
     "picometer": {
         "dim": length,
         "to_base": lambda x: x * 1e-13,
-        "from_base": lambda x: x / 1e-13
+        "from_base": lambda x: x / 1e-13,
     },
     "femtometer": {
         "dim": length,
         "to_base": lambda x: x * 1e-16,
-        "from_base": lambda x: x / 1e-16
+        "from_base": lambda x: x / 1e-16,
     },
     "attometer": {
         "dim": length,
         "to_base": lambda x: x * 1e-19,
-        "from_base": lambda x: x* 1e-19
+        "from_base": lambda x: x * 1e-19,
     },
     "zeptometer": {
         "dim": length,
         "to_base": lambda x: x * 1e-22,
-        "from_base": lambda x: x / 1e-22
+        "from_base": lambda x: x / 1e-22,
     },
     "yoctometer": {
         "dim": length,
         "to_base": lambda x: x * 1e-25,
-        "from_base": lambda x: x / 1e-25
+        "from_base": lambda x: x / 1e-25,
     },
     "rontometer": {
         "dim": length,
         "to_base": lambda x: x * 1e-28,
-        "from_base": lambda x: x / 1e-28
+        "from_base": lambda x: x / 1e-28,
     },
     "quectometer": {
         "dim": length,
         "to_base": lambda x: x * 1e-31,
-        "from_base": lambda x: x / 1e-31
+        "from_base": lambda x: x / 1e-31,
     },
     "mile": {
         "dim": length,
         "to_base": lambda x: x * 1609.344,
-        "from_base": lambda x: x / 1609.344
+        "from_base": lambda x: x / 1609.344,
     },
     "yard": {
         "dim": length,
         "to_base": lambda x: x * 0.9144,
-        "from_base": lambda x: x / 0.9144
+        "from_base": lambda x: x / 0.9144,
     },
     "break": {
         "dim": length,
         "to_base": lambda x: x * 1e31,
-        "from_base": lambda x: x / 1e31
+        "from_base": lambda x: x / 1e31,
     },
     "lightyear": {
         "dim": length,
         "to_base": lambda x: x * 9460730472580044,
-        "from_base": lambda x: x / 9460730472580044
+        "from_base": lambda x: x / 9460730472580044,
     },
     "furlong": {
         "dim": length,
         "to_base": lambda x: x * 201.168,
-        "from_base": lambda x: x / 201.168
+        "from_base": lambda x: x / 201.168,
     },
     "chain": {
         "dim": length,
         "to_base": lambda x: x * 20.1168,
-        "from_base": lambda x: x / 20.1168
+        "from_base": lambda x: x / 20.1168,
     },
     "x-unit": {
         "dim": length,
-        "to_base": lambda x: x * 1.002079999E-13,
-        "from_base": lambda x: x / 1.002079999E-13
+        "to_base": lambda x: x * 1.002079999e-13,
+        "from_base": lambda x: x / 1.002079999e-13,
     },
     "handbreadth": {
         "dim": length,
         "to_base": lambda x: x * 0.0762,
-        "from_base": lambda x: x / 0.0762
+        "from_base": lambda x: x / 0.0762,
     },
     "parsec": {
         "dim": length,
         "to_base": lambda x: x * 30856775812799588,
-        "from_base": lambda x: x / 30856775812799588
+        "from_base": lambda x: x / 30856775812799588,
     },
     "township": {
         "dim": area,
         "to_base": lambda x: x * 93239571.972,
-        "from_base": lambda x: x / 93239571.972
+        "from_base": lambda x: x / 93239571.972,
     },
     "circular inch": {
         "dim": area,
         "to_base": lambda x: x * 0.0005067075,
-        "from_base": lambda x: x / 0.0005067075
+        "from_base": lambda x: x / 0.0005067075,
     },
     "sabin": {
         "dim": area,
         "to_base": lambda x: x * 0.09290304,
-        "from_base": lambda x: x / 0.09290304
+        "from_base": lambda x: x / 0.09290304,
     },
     "varas castellanas cuad": {
         "dim": area,
         "to_base": lambda x: x * 0.698737,
-        "from_base": lambda x: x / 0.698737
+        "from_base": lambda x: x / 0.698737,
     },
     "acre": {
         "dim": area,
         "to_base": lambda x: x * 4046.8564224,
-        "from_base": lambda x: x / 4046.8564224
+        "from_base": lambda x: x / 4046.8564224,
     },
     "hectare": {
         "dim": area,
         "to_base": lambda x: x * 10000,
-        "from_base": lambda x: x / 10000
+        "from_base": lambda x: x / 10000,
     },
     "barn": {
         "dim": area,
         "to_base": lambda x: x * 1e-28,
-        "from_base": lambda x: x / 1e-28
+        "from_base": lambda x: x / 1e-28,
     },
     "rood": {
         "dim": area,
         "to_base": lambda x: x * 1011.7141056,
-        "from_base": lambda x: x / 1011.7141056
+        "from_base": lambda x: x / 1011.7141056,
     },
     "arpent": {
         "dim": area,
         "to_base": lambda x: x * 3418.8929237,
-        "from_base": lambda x: x / 3418.8929237
+        "from_base": lambda x: x / 3418.8929237,
     },
     "plaza": {
         "dim": area,
         "to_base": lambda x: x * 6400,
-        "from_base": lambda x: x / 6400
+        "from_base": lambda x: x / 6400,
     },
     "cuerda": {
         "dim": area,
         "to_base": lambda x: x * 3930.395625,
-        "from_base": lambda x: x / 3930.395625
+        "from_base": lambda x: x / 3930.395625,
     },
     "section": {
         "dim": area,
         "to_base": lambda x: x * 2589988.1103,
-        "from_base": lambda x: x / 2589988.1103
+        "from_base": lambda x: x / 2589988.1103,
     },
     "foot": {
         "dim": length,
         "to_base": lambda x: x * 0.3048,
-        "from_base": lambda x: x / 0.3048
-    }
+        "from_base": lambda x: x / 0.3048,
+    },
+    "kelvin": {
+        "dim": temprature,
+        "to_base": lambda x: x * 1,
+        "from_base": lambda x: x / 1,
+    },
+    "celcius": {
+        "dim": temprature,
+        "to_base": lambda x: x + 273.15,
+        "from_base": lambda x: x - 273.15,
+    },
+    "fahrenheit": {
+        "dim": temprature,
+        "to_base": lambda x: Fraction(5, 9) * (x + 459.67),
+        "from_base": lambda x: Fraction(9, 5) * x - 459.67,
+    },
+    "rankine": {
+        "dim": temprature,
+        "to_base": lambda x: x * 0.5555555556,
+        "from_base": lambda x: x / 0.5555555556,
+    },
+    "réaumer": {
+        "dim": temprature,
+        "to_base": lambda x: (Fraction(5, 4) * x) + 273.15,
+        "from_base": lambda x: Fraction(5, 4) / (x - 273.15),
+    },
+    "triple point of water": {
+        "dim": temprature,
+        "to_base": lambda x: x * 273.16,
+        "from_base": lambda x: x / 273.16,
+    },
+    "rømer": {
+    "dim": temprature,
+    "to_base": lambda x: ((x - 7.5) * 1.9047619) + 273.15,
+    "from_base": lambda x: ((x - 273.15) / 1.9047619) + 7.5
+    },
+    "delisle": {
+        "dim": temprature,
+        "to_base": lambda x: ((x - 150) / -1.49999999) + 273.15,
+        "from_base": lambda x: ((x - 273.15) /  -0.66666667) + 150
+        },
+    # "": {
+    #     "dim": ,
+    #     "to_base": ,
+    #     "from_base":
+    #     },
+    # "": {
+    #     "dim": ,
+    #     "to_base": ,
+    #     "from_base":
+    #     },
+    # "": {
+    #     "dim": ,
+    #     "to_base": ,
+    #     "from_base":
+    #     },
+    
 }
 
 ERRORS = {
