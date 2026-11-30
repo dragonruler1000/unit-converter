@@ -9,3 +9,5 @@ Clown the repo with `git clone https://github.com/dragonruler1000/unit-converter
 - 114 different units
 - A table with the different SI prefixes and how much bigger they are then the base
 - Dark and Light themes
+
+made without convenience as a goal.
