@@ -11,3 +11,6 @@ Clown the repo with `git clone https://github.com/dragonruler1000/unit-converter
 - Dark and Light themes
 
 made without convenience as a goal.
+
+## Screenshots
+![main screen](images/running.png)
