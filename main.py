@@ -23,6 +23,7 @@ mainframe.grid(column=0, row=0, sticky=(N, W, S, E))
 # menubar = Menu(win)
 # win["menu"] = menubar
 
+
 def gconvert():
     print("-------")
     x = amount.get()
@@ -115,6 +116,48 @@ UNITS = {
     "69": ("long ton"),
     "70": ("US ton"),
     "71": ("Nimitz-class aircraft carrier"),
+    "72": ("wheel of chedder cheese"),
+    "73": ("2017 Toyota Corolla LE"),
+    "74": ("pennyweight"),
+    "75": ("talent"),
+    "76": ("planck mass"),
+    "77": ("electron mass"),
+    "78": ("neutron mass"),
+    "79": ("proton mass"),
+    "80": ("Earth mass"),
+    "81": ("sun mass"),
+    "82": ("hard-boiled egg"),
+    "83": ("saturn v rocket"),
+    "84": ("Honda Civic EG4 VTI"),
+    "85": ("Samsung RS57DG400EM9EU fridge"),
+    "86": ("kilobyte"),
+    "87": ("kibibyte"),
+    "88": ("megabyte"),
+    "89": ("mebibyte"),
+    "90": ("gigabyte"),
+    "91": ("gibibyte"),
+    "92": ("terabyte"),
+    "93": ("tebibyte"),
+    "94": ("zip 100"),
+    "95": ("zip 250"),
+    "96": ("bit"),
+    "97": ("nibble"),
+    "98": ("character"),
+    "99": ("word"),
+    "100": ("MAPM-word"),
+    "101": ("Quadruple-word"),
+    "102": ("block"),
+    "103": ("CD (74 minute)"),
+    "104": ("CD (80 minute)"),
+    "105": ("DVD 1l 1s"),
+    "106": ("DVD 1l 2s"),
+    "107": ("DVD 2l 1s"),
+    "108": ("DVD 2l 2s"),
+    "109": ("floppy disk (3.5, DD)"),
+    "110": ("floppy Disk (3.5, HD)"),
+    "111": ("floppy disk (3.5, ED)"),
+    "112": ("floppy disk (5.25, DD)"),
+    "113": ("floppy disk (5.25, HD)")
 }
 
 posUNITS = {name for name in UNITS.values()}
@@ -186,7 +229,7 @@ SI_PREFIXES = {
 }
 
 tableframe = ttk.Frame(mainframe, padding=(3, 3, 12, 12))
-tableframe.grid(column=0, row= 1)
+tableframe.grid(column=0, row=1)
 
 
 def build_prefix_table(parent):
@@ -207,7 +250,8 @@ notes = ttk.Frame(mainframe, padding=(3, 3, 12, 12))
 notes.grid(column=0, row=2, sticky=(N, W, S, E))
 
 note = ttk.Label(
-    notes, text="For anyone wondering this converter is not designed with convinece in mind"
+    notes,
+    text="For anyone wondering this converter is not designed with convinece in mind",
 )
 note.grid(column=0, row=0)
 
