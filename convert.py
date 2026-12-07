@@ -36,8 +36,8 @@ UNITS = {
     },
     "square kilometer": {
         "dim": "area",
-        "to_base": lambda x: x * 1000,
-        "from_base": lambda x: x * 0.001,
+        "to_base": lambda x: x * 1000000,
+        "from_base": lambda x: x * 0.000001,
     },
     "quettameter": {
         "dim": length,
@@ -81,8 +81,8 @@ UNITS = {
     },
     "megameter": {
         "dim": "length",
-        "to_base": lambda x: x * 1e7,
-        "from_base": lambda x: x / 1e7,
+        "to_base": lambda x: x * 1e6,
+        "from_base": lambda x: x / 1e6,
     },
     "kilometer": {
         "dim": "length",
@@ -352,18 +352,18 @@ UNITS = {
     },
     "metric ton": {
         "dim": mass,
-        "to_base": lambda x: x * 0.001,
-        "from_base": lambda x: x * 1000,
+        "to_base": lambda x: x * 1000,
+        "from_base": lambda x: x * 0.001,
     },
     "long ton": {
         "dim": mass,
-        "to_base": lambda x: x * 0.0009842065,
-        "from_base": lambda x: x * 1016.0469088,
+        "to_base": lambda x: x * 1016.0469088,
+        "from_base": lambda x: x * 0.0009842065,
     },
     "US ton": {
         "dim": mass,
-        "to_base": lambda x: x * 0.0011023113,
-        "from_base": lambda x: x * 907.18474,
+        "to_base": lambda x: x * 907.18474,
+        "from_base": lambda x: x * 0.0011023113,
     },
     "Nimitz-class aircraft carrier": {
         "dim": mass,
